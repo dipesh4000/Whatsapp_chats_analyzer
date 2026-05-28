@@ -12,7 +12,6 @@ venv/
 
 # Data
 data/
-*.txt
 datasets/
 *.csv
 *.xlsx
