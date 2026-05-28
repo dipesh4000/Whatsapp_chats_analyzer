@@ -89,7 +89,8 @@ if uploaded_file is not None:
             col1, col2 = st.columns(2)
             with col1:
                 fig, ax = plt.subplots()
-                ax.bar(x.index, x.values, color='red')
+                ax.bar(x.index, x.values, color='blue')
+                ax.set_ylabel('words')
                 plt.xticks(rotation='vertical')
                 st.pyplot(fig)
             with col2:
