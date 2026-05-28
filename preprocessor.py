@@ -1,5 +1,6 @@
 import re
 import pandas as pd
+from dateutil import parser as _dateutil_parser
 
 def preprocess(data):
     data = data.replace('\u2068', '').replace('\u2069', '')  # strip WhatsApp unicode isolates
@@ -9,16 +10,39 @@ def preprocess(data):
 
     if re.search(pattern_12hr, data):
         pattern = pattern_12hr
-        date_format = '%d/%m/%y, %I:%M %p'
+        possible_formats = ['%d/%m/%y, %I:%M %p', '%d/%m/%Y, %I:%M %p']
     else:
         pattern = pattern_24hr
-        date_format = '%d/%m/%y, %H:%M'
+        possible_formats = ['%d/%m/%y, %H:%M', '%d/%m/%Y, %H:%M']
 
     messages = re.split(pattern, data)[1:]
     dates = re.findall(pattern, data)
 
     df = pd.DataFrame({'user_message': messages, 'date': dates})
-    df['date'] = df['date'].str.replace(' - ', '', regex=False).pipe(pd.to_datetime, format=date_format)
+    df['date'] = df['date'].str.replace(' - ', '', regex=False)
+
+    # Try parsing with common known formats first (handles 2-digit and 4-digit years).
+    parsed_dates = None
+    for fmt in possible_formats:
+        try:
+            parsed_dates = pd.to_datetime(df['date'], format=fmt)
+            break
+        except Exception:
+            parsed_dates = None
+
+    # Fallback to pandas' parser (more flexible) if strict formats failed.
+    if parsed_dates is None:
+        # Fallback: use dateutil parser per-element to avoid pandas' format-inference warning
+        try:
+            parsed_dates = df['date'].apply(lambda x: _dateutil_parser.parse(x, dayfirst=True))
+        except Exception:
+            parsed_dates = pd.to_datetime(df['date'], dayfirst=True, errors='coerce')
+
+        if parsed_dates.isna().any():
+            sample = df['date'].iloc[0] if not df['date'].empty else 'N/A'
+            raise ValueError(f"Failed to parse message timestamps. Sample timestamp: {sample}")
+
+    df['date'] = parsed_dates
 
     df[['user', 'message']] = df['user_message'].str.split(':', n=1, expand=True)
     df = df[df['message'].notna()]

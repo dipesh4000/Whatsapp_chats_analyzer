@@ -1,5 +1,6 @@
 import streamlit as st
 import preprocessor, helper
+import math
 import matplotlib.pyplot as plt
 import seaborn as sns
 
@@ -54,8 +55,8 @@ if uploaded_file is not None:
 
     try:
         df = preprocessor.preprocess(data)
-    except Exception:
-        st.error("This doesn't look like a valid WhatsApp chat export. Please upload a .txt file exported directly from WhatsApp (without media).")
+    except Exception as e:
+        st.error(f"This doesn't look like a valid WhatsApp chat export. Please upload a .txt file exported directly from WhatsApp (without media). Error: {e}")
         st.stop()
 
     if df.empty or len(df) < 2:
@@ -81,20 +82,111 @@ if uploaded_file is not None:
         col3.metric("Media Shared", num_media_messages)
         col4.metric("Links Shared", num_links)
 
-        # Monthly timeline
+        # Monthly timeline (auto-aggregate if many months)
         st.title("Monthly Timeline")
         timeline = helper.monthly_timeline(selected_user, df)
+
+        # Decide aggregation level based on number of months
+        months_count = len(timeline)
+        if months_count > 60:
+            # Aggregate yearly
+            if selected_user != 'Overall':
+                df_time = df[df['user'] == selected_user]
+            else:
+                df_time = df
+            agg = df_time.groupby(df_time['date'].dt.year).size().reset_index(name='message')
+            agg.columns = ['period', 'message']
+            labels = agg['period'].astype(str).tolist()
+            values = agg['message'].tolist()
+        elif months_count > 24:
+            # Aggregate by quarter
+            if selected_user != 'Overall':
+                df_time = df[df['user'] == selected_user]
+            else:
+                df_time = df
+            q = df_time.copy()
+            q['quarter'] = q['date'].dt.to_period(' Q').astype(str)
+            agg = q.groupby('quarter').size().reset_index(name='message')
+            labels = agg['quarter'].tolist()
+            values = agg['message'].tolist()
+        else:
+            labels = timeline['time'].tolist()
+            values = timeline['message'].tolist()
+
         fig, ax = plt.subplots()
-        ax.plot(timeline['time'], timeline['message'], color='green')
-        plt.xticks(rotation='vertical')
+        ax.plot(range(len(values)), values, color='green')
+        ax.set_ylabel('Messages')
+
+        # Reduce tick labels if too many
+        n = len(labels)
+        max_labels = 20
+        if n > max_labels:
+            step = math.ceil(n / max_labels)
+            positions = list(range(0, n, step))
+            tick_labels = [labels[i] for i in positions]
+        else:
+            positions = list(range(n))
+            tick_labels = labels
+
+        ax.set_xticks(positions)
+        ax.set_xticklabels(tick_labels, rotation=45, ha='right')
+        ax.set_ylabel('Messages')
+        plt.tight_layout()
         st.pyplot(fig)
 
-        # Daily timeline
+        # Daily timeline (auto-aggregate if many days)
         st.title("Daily Timeline")
         daily_timeline = helper.daily_timeline(selected_user, df)
+        days_count = len(daily_timeline)
+
+        # Aggregate if too many days for readability
+        if days_count > 365:
+            # Aggregate by month
+            if selected_user != 'Overall':
+                df_daily = df[df['user'] == selected_user]
+            else:
+                df_daily = df
+            d = df_daily.copy()
+            d['yearmonth'] = d['date'].dt.to_period('M').astype(str)
+            agg = d.groupby('yearmonth').size().reset_index(name='message')
+            x_vals = range(len(agg))
+            y_vals = agg['message'].tolist()
+            labels_daily = agg['yearmonth'].tolist()
+        elif days_count > 180:
+            # Aggregate by week
+            if selected_user != 'Overall':
+                df_daily = df[df['user'] == selected_user]
+            else:
+                df_daily = df
+            d = df_daily.copy()
+            d['week'] = d['date'].dt.to_period('W').astype(str)
+            agg = d.groupby('week').size().reset_index(name='message')
+            x_vals = range(len(agg))
+            y_vals = agg['message'].tolist()
+            labels_daily = agg['week'].tolist()
+        else:
+            x_vals = range(len(daily_timeline))
+            y_vals = daily_timeline['message'].tolist()
+            labels_daily = daily_timeline['only_date'].astype(str).tolist()
+
         fig, ax = plt.subplots()
-        ax.plot(daily_timeline['only_date'], daily_timeline['message'], color='black')
-        plt.xticks(rotation='vertical')
+        ax.plot(x_vals, y_vals, color='black')
+
+        # Smart x-axis labeling
+        n_days = len(labels_daily)
+        max_labels = 20
+        if n_days > max_labels:
+            step = math.ceil(n_days / max_labels)
+            positions = list(range(0, n_days, step))
+            tick_labels = [labels_daily[i] for i in positions]
+        else:
+            positions = list(range(n_days))
+            tick_labels = labels_daily
+
+        ax.set_xticks(positions)
+        ax.set_xticklabels(tick_labels, rotation=45, ha='right')
+        ax.set_ylabel('Messages')
+        plt.tight_layout()
         st.pyplot(fig)
 
         # Activity map
@@ -106,6 +198,7 @@ if uploaded_file is not None:
             fig, ax = plt.subplots()
             ax.bar(busy_day.index, busy_day.values, color='purple')
             plt.xticks(rotation='vertical')
+            ax.set_ylabel('Messages')
             st.pyplot(fig)
         with col2:
             st.header("Most Busy Month")
@@ -113,6 +206,7 @@ if uploaded_file is not None:
             fig, ax = plt.subplots()
             ax.bar(busy_month.index, busy_month.values, color='orange')
             plt.xticks(rotation='vertical')
+            ax.set_ylabel('Messages')
             st.pyplot(fig)
 
         st.title("Weekly Activity Heatmap")
@@ -148,6 +242,7 @@ if uploaded_file is not None:
         most_common_df = helper.most_common_words(selected_user, df)
         fig, ax = plt.subplots()
         ax.barh(most_common_df[0], most_common_df[1])
+        ax.set_xlabel('Frequency')
         st.pyplot(fig)
 
         # Response Time Analysis
