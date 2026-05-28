@@ -3,9 +3,48 @@ import preprocessor, helper
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-st.sidebar.title("Whatsapp Chat Analyzer")
+st.set_page_config(page_title="WhatsApp Chat Analyzer", page_icon="💬", layout="wide")
 
-uploaded_file = st.sidebar.file_uploader("Choose a file", type=["txt"])
+st.sidebar.title("💬 WhatsApp Chat Analyzer")
+uploaded_file = st.sidebar.file_uploader("Upload your chat export (.txt)", type=["txt"])
+
+if uploaded_file is None:
+    st.title("💬 WhatsApp Chat Analyzer")
+    st.markdown("Analyze your WhatsApp conversations — messages, activity patterns, response times, word clouds, and more.")
+    st.divider()
+
+    st.subheader("📤 How to export your chat from WhatsApp")
+    col1, col2 = st.columns(2)
+    with col1:
+        st.markdown("""
+**On Android:**
+1. Open the chat you want to export
+2. Tap the three dots **⋮** → **More** → **Export chat**
+3. Choose **Without Media**
+4. Save or share the `.txt` file
+        """)
+    with col2:
+        st.markdown("""
+**On iPhone:**
+1. Open the chat you want to export
+2. Tap the contact/group name at the top
+3. Scroll down → **Export Chat**
+4. Choose **Without Media**
+5. Save or share the `.txt` file
+        """)
+
+    st.divider()
+    st.subheader("📊 What you'll get")
+    c1, c2, c3, c4 = st.columns(4)
+    c1.info("**Top Stats**\nMessages, words, media & links shared")
+    c2.info("**Timelines**\nMonthly & daily activity over time")
+    c3.info("**Activity Maps**\nBusiest days, months & heatmaps")
+    c4.info("**Word Analysis**\nWord cloud & most common words")
+
+    st.divider()
+    st.caption("⬅️ Upload your exported `.txt` file in the sidebar to get started.")
+    st.stop()
+
 if uploaded_file is not None:
     try:
         data = uploaded_file.getvalue().decode("utf-8")
