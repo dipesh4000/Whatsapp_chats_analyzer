@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState } from "react";
 import { Search, Phone, Video, MoreVertical } from "lucide-react";
 import ChatBubble from "./ChatBubble";
+import AnalyticsPanel from "./AnalyticsPanel";
 
 interface ChatWindowProps {
   selectedChat: string | null;
@@ -21,62 +22,7 @@ export default function ChatWindow({
   const selectedAnalysis = selectedChat ? analyses[selectedChat] : null;
 
   useEffect(() => {
-    if (selectedAnalysis) {
-      // Generate system messages with analysis data
-      const messages: any[] = [
-        {
-          type: "system",
-          text: `✓ Analysis Complete: ${selectedAnalysis.totalMessages} messages found`,
-        },
-        {
-          type: "stat",
-          stat: "totalMessages",
-          value: selectedAnalysis.totalMessages,
-          label: "Total Messages",
-        },
-        {
-          type: "stat",
-          stat: "totalWords",
-          value: selectedAnalysis.totalWords,
-          label: "Total Words",
-        },
-        {
-          type: "stat",
-          stat: "totalUsers",
-          value: selectedAnalysis.totalUsers,
-          label: "Participants",
-        },
-        {
-          type: "stat",
-          stat: "mediaShared",
-          value: selectedAnalysis.mediaShared || 0,
-          label: "Media Files",
-        },
-        {
-          type: "stat",
-          stat: "linksShared",
-          value: selectedAnalysis.linksShared || 0,
-          label: "Links Shared",
-        },
-        {
-          type: "system",
-          text: "📊 Top Participants",
-        },
-      ];
-
-      // Add top users from the API response
-      if (selectedAnalysis.topUsers && selectedAnalysis.topUsers.length > 0) {
-        selectedAnalysis.topUsers.slice(0, 5).forEach((user: any) => {
-          messages.push({
-            type: "user-stat",
-            name: user.name,
-            percent: user.percent,
-          });
-        });
-      }
-
-      setDisplayedMessages(messages);
-    } else {
+    if (!selectedAnalysis) {
       setDisplayedMessages([
         {
           type: "system",
@@ -137,6 +83,11 @@ export default function ChatWindow({
               <p className="text-[#667781]">Processing your chat...</p>
             </div>
           </div>
+        ) : selectedAnalysis ? (
+          <>
+            <AnalyticsPanel analysis={selectedAnalysis} />
+            <div ref={messagesEndRef} />
+          </>
         ) : (
           <>
             {displayedMessages.map((message, index) => (

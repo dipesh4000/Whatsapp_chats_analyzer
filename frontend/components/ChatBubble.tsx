@@ -7,7 +7,10 @@ interface ChatBubbleProps {
     stat?: string;
     value?: number;
     label?: string;
+    icon?: string;
     name?: string;
+    percent?: number;
+    count?: number;
     messageCount?: number;
     wordCount?: number;
     mediaCount?: number;
@@ -35,9 +38,14 @@ export default function ChatBubble({ message }: ChatBubbleProps) {
             borderRadius: "18px 18px 4px 18px",
           }}
         >
-          <div className="text-3xl font-bold mb-1">{message.value}</div>
-          <div className="text-sm text-[#667781]">{message.label}</div>
-          <div className="text-xs text-[#53bdeb] mt-1">✓✓</div>
+          <div className="flex items-center gap-2">
+            {message.icon && <span className="text-2xl">{message.icon}</span>}
+            <div>
+              <div className="text-3xl font-bold">{message.value}</div>
+              <div className="text-xs text-[#667781]">{message.label}</div>
+            </div>
+          </div>
+          <div className="text-xs text-[#53bdeb] mt-2">✓✓</div>
         </div>
       </div>
     );
