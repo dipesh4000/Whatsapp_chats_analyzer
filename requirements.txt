@@ -3,3 +3,8 @@ pandas
 matplotlib
 seaborn
 wordcloud
+fastapi
+uvicorn
+python-multipart
+urlextract
+python-dateutil

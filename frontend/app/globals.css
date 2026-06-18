@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  /* WhatsApp Color Palette */
+  --wa-bg-main: #efeae2;
+  --wa-sidebar: #f0f2f5;
+  --wa-header: #00a884;
+  --wa-bubble-outgoing: #d9fdd3;
+  --wa-bubble-incoming: #ffffff;
+  --wa-text-dark: #111b21;
+  --wa-text-light: #667781;
+  --wa-divider: #e5e7eb;
+  --wa-read-blue: #53bdeb;
+}
+
+@theme inline {
+  --color-wa-main: var(--wa-bg-main);
+  --color-wa-sidebar: var(--wa-sidebar);
+  --color-wa-header: var(--wa-header);
+  --color-wa-bubble-out: var(--wa-bubble-outgoing);
+  --color-wa-bubble-in: var(--wa-bubble-incoming);
+  --color-wa-text-dark: var(--wa-text-dark);
+  --color-wa-text-light: var(--wa-text-light);
+  --color-wa-divider: var(--wa-divider);
+  --color-wa-read: var(--wa-read-blue);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  background-color: var(--wa-bg-main);
+  color: var(--wa-text-dark);
+}
+
+body {
+  background: var(--wa-bg-main);
+  color: var(--wa-text-dark);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "Arial", sans-serif;
+}
+
+* {
+  scrollbar-color: #ccc #f5f5f5;
+  scrollbar-width: thin;
+}
