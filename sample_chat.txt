@@ -1,26 +1,32 @@
-[2024-01-15, 09:30 AM] Alice: Hey, how are you?
-[2024-01-15, 09:31 AM] Bob: I'm doing great! How about you?
-[2024-01-15, 09:32 AM] Alice: Doing well, thanks for asking!
-[2024-01-15, 10:15 AM] Alice: Did you see the new movie?
-[2024-01-15, 10:20 AM] Bob: Yes! It was amazing!
-[2024-01-15, 10:21 AM] Bob: The acting was incredible
-[2024-01-15, 10:22 AM] Alice: I completely agree
-[2024-01-15, 11:00 AM] Charlie: Hello everyone!
-[2024-01-15, 11:05 AM] Alice: Hey Charlie!
-[2024-01-15, 11:10 AM] Bob: Welcome to the chat!
-[2024-01-15, 11:15 AM] Charlie: Thanks! How's everyone doing?
-[2024-01-15, 11:20 AM] Alice: Great! Just chatting about movies
-[2024-01-15, 11:25 AM] Bob: We were discussing the new film
-[2024-01-15, 11:30 AM] Charlie: Oh nice! I love movies too
-[2024-01-15, 12:00 PM] Alice: Let's go watch one this weekend
-[2024-01-15, 12:05 PM] Bob: I'm in!
-[2024-01-15, 12:10 PM] Charlie: Count me in too!
-[2024-01-15, 2:30 PM] Alice: Should we go to the cinema or watch at home?
-[2024-01-15, 2:35 PM] Bob: Cinema would be more fun
-[2024-01-15, 2:40 PM] Charlie: I agree, let's go to the cinema
-[2024-01-15, 3:00 PM] Alice: Perfect! Saturday at 7?
-[2024-01-15, 3:05 PM] Bob: Works for me
-[2024-01-15, 3:10 PM] Charlie: Sounds good!
-[2024-01-15, 4:00 PM] Alice: This will be awesome
-[2024-01-15, 4:05 PM] Bob: Definitely!
-[2024-01-15, 4:10 PM] Charlie: I can't wait
+1/15/24, 09:30 - Alice: Hey, how are you?
+1/15/24, 09:31 - Bob: I'm doing great! How about you?
+1/15/24, 09:32 - Alice: Doing well, thanks for asking!
+1/15/24, 10:15 - Alice: Did you see the new movie?
+1/15/24, 10:20 - Bob: Yes! It was amazing!
+1/15/24, 10:21 - Bob: The acting was incredible
+1/15/24, 10:22 - Alice: I completely agree
+1/15/24, 11:00 - Charlie: Hello everyone!
+1/15/24, 11:05 - Alice: Hey Charlie!
+1/15/24, 11:10 - Bob: Welcome to the chat!
+1/15/24, 11:15 - Charlie: Thanks! How's everyone doing?
+1/15/24, 11:20 - Alice: Great! Just chatting about movies
+1/15/24, 11:25 - Bob: We were discussing the new film
+1/15/24, 11:30 - Charlie: Oh nice! I love movies too
+1/15/24, 12:00 - Alice: Let's go watch one this weekend
+1/15/24, 12:05 - Bob: I'm in!
+1/15/24, 12:10 - Charlie: Count me in too!
+1/15/24, 14:30 - Alice: Should we go to the cinema or watch at home?
+1/15/24, 14:35 - Bob: Cinema would be more fun
+1/15/24, 14:40 - Charlie: I agree, let's go to the cinema
+1/15/24, 15:00 - Alice: Perfect! Saturday at 7?
+1/15/24, 15:05 - Bob: Works for me
+1/15/24, 15:10 - Charlie: Sounds good!
+1/15/24, 16:00 - Alice: This will be awesome
+1/15/24, 16:05 - Bob: Definitely!
+1/15/24, 16:10 - Charlie: I can't wait
+1/16/24, 08:00 - Alice: Good morning everyone!
+1/16/24, 08:15 - Bob: Morning! Ready for tonight?
+1/16/24, 08:20 - Charlie: Can't wait to see you all!
+1/16/24, 19:00 - Alice: We're at the cinema!
+1/16/24, 19:05 - Bob: Best time ever!
+1/16/24, 19:10 - Charlie: Amazing movie choice!
