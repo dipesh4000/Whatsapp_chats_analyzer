@@ -21,8 +21,8 @@ interface ChatBubbleProps {
 export default function ChatBubble({ message }: ChatBubbleProps) {
   if (message.type === "system") {
     return (
-      <div className="flex justify-center py-2">
-        <div className="bg-[#e5e7eb] text-[#111b21] px-3 py-1 rounded-full text-sm">
+      <div className="flex justify-center py-3">
+        <div className="bg-white text-[#111b21] px-6 py-3 rounded-2xl text-sm shadow-sm max-w-lg text-center border border-[#e5e7eb]">
           {message.text}
         </div>
       </div>
@@ -31,21 +31,21 @@ export default function ChatBubble({ message }: ChatBubbleProps) {
 
   if (message.type === "stat") {
     return (
-      <div className="flex justify-end mb-2">
+      <div className="flex justify-end mb-3">
         <div
-          className="bg-[#d9fdd3] text-[#111b21] px-4 py-3 rounded-2xl max-w-xs"
+          className="bg-[#d9fdd3] text-[#111b21] px-5 py-4 rounded-2xl max-w-xs shadow-sm"
           style={{
             borderRadius: "18px 18px 4px 18px",
           }}
         >
-          <div className="flex items-center gap-2">
-            {message.icon && <span className="text-2xl">{message.icon}</span>}
+          <div className="flex items-center gap-3">
+            {message.icon && <span className="text-3xl">{message.icon}</span>}
             <div>
-              <div className="text-3xl font-bold">{message.value}</div>
-              <div className="text-xs text-[#667781]">{message.label}</div>
+              <div className="text-4xl font-bold leading-none">{message.value}</div>
+              <div className="text-xs text-[#667781] mt-1">{message.label}</div>
             </div>
           </div>
-          <div className="text-xs text-[#53bdeb] mt-2">✓✓</div>
+          <div className="text-xs text-[#53bdeb] mt-3 font-semibold">✓✓</div>
         </div>
       </div>
     );

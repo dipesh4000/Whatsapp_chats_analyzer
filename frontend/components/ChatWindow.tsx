@@ -75,12 +75,12 @@ export default function ChatWindow({
       )}
 
       {/* Messages Area */}
-      <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-3">
+      <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
         {isLoading ? (
           <div className="flex items-center justify-center h-full">
-            <div className="flex flex-col items-center gap-3">
-              <div className="w-12 h-12 border-4 border-[#00a884] border-t-transparent rounded-full animate-spin"></div>
-              <p className="text-[#667781]">Processing your chat...</p>
+            <div className="flex flex-col items-center gap-4">
+              <div className="w-16 h-16 border-4 border-[#00a884] border-t-transparent rounded-full animate-spin"></div>
+              <p className="text-[#667781] text-lg">Processing your chat...</p>
             </div>
           </div>
         ) : selectedAnalysis ? (
@@ -89,12 +89,12 @@ export default function ChatWindow({
             <div ref={messagesEndRef} />
           </>
         ) : (
-          <>
+          <div className="flex flex-col gap-8 justify-center items-center h-full">
             {displayedMessages.map((message, index) => (
               <ChatBubble key={index} message={message} />
             ))}
             <div ref={messagesEndRef} />
-          </>
+          </div>
         )}
       </div>
 

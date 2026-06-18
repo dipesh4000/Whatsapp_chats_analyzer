@@ -78,20 +78,20 @@ export default function Sidebar({
   return (
     <div className="w-1/3 flex flex-col bg-[#f0f2f5] border-r border-[#e5e7eb] h-screen">
       {/* Header */}
-      <div className="p-4 flex items-center justify-between bg-[#f0f2f5] border-b border-[#e5e7eb]">
-        <h1 className="text-xl font-bold text-[#111b21]">Analyzer</h1>
-        <div className="flex gap-2">
-          <button className="p-2 hover:bg-[#e5e7eb] rounded-full transition-colors">
-            <Menu size={20} className="text-[#111b21]" />
+      <div className="p-4 flex items-center justify-between bg-[#f0f2f5] border-b border-[#e5e7eb] sticky top-0">
+        <h1 className="text-xl font-bold text-[#111b21]">Chats</h1>
+        <div className="flex gap-1">
+          <button className="p-2 hover:bg-[#e5e7eb] rounded-full transition-colors" title="Menu">
+            <Menu size={20} className="text-[#667781]" />
           </button>
-          <button className="p-2 hover:bg-[#e5e7eb] rounded-full transition-colors">
-            <Settings size={20} className="text-[#111b21]" />
+          <button className="p-2 hover:bg-[#e5e7eb] rounded-full transition-colors" title="Settings">
+            <Settings size={20} className="text-[#667781]" />
           </button>
         </div>
       </div>
 
       {/* New Chat Button */}
-      <div className="p-3 border-b border-[#e5e7eb]">
+      <div className="p-4 border-b border-[#e5e7eb]">
         <input
           type="file"
           ref={fileInputRef}
@@ -102,20 +102,20 @@ export default function Sidebar({
         <button
           onClick={() => fileInputRef.current?.click()}
           disabled={uploadLoading}
-          className="w-full flex items-center justify-center gap-2 bg-[#00a884] text-white py-2 px-4 rounded-lg hover:bg-[#00896f] transition-colors disabled:opacity-50"
+          className="w-full flex items-center justify-center gap-2 bg-[#00a884] text-white font-semibold py-3 px-4 rounded-lg hover:bg-[#009973] transition-colors disabled:opacity-60 shadow-sm"
         >
-          <Plus size={18} />
+          <Plus size={20} />
           {uploadLoading ? "Processing..." : "Upload Chat"}
         </button>
       </div>
 
       {/* Search Bar */}
-      <div className="p-3 border-b border-[#e5e7eb]">
-        <div className="flex items-center bg-white rounded-full px-3 py-2 border border-[#e5e7eb]">
-          <Search size={16} className="text-[#667781]" />
+      <div className="p-4 border-b border-[#e5e7eb]">
+        <div className="flex items-center bg-white rounded-full px-4 py-3 border border-[#e5e7eb] shadow-sm">
+          <Search size={18} className="text-[#667781]" />
           <input
             type="text"
-            placeholder="Search chats..."
+            placeholder="Search or start new chat"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="ml-2 flex-1 bg-transparent outline-none text-[#111b21] placeholder-[#667781]"
